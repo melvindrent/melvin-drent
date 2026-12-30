@@ -1,14 +1,19 @@
 {
   "title": "Unlocking Biomanufacturing Yield with Analytics: Evidence and Insights from MSD",
+  "category": "journal",
   "authors": "Coen Dirckx, Richard Smits, Melvin Drent, Tugce Martagan",
   "venue": "INFORMS Journal on Applied Analytics",
-  "year": "2026",
-  "url": "https://pubsonline.informs.org/loi/ijaa",
-  "category": "journal",
+  "year": "2027",
   "status": "Forthcoming",
   "doi": "",
-  "order": 1,
+  "link_title": true,
+  "url": "https://pubsonline.informs.org/loi/ijaa",
   "show_pdf": false,
   "show_abstract": false,
-  "link_title": true
+  "abstract": "This paper presents two data analytics projects conducted at Merck Sharp & Dohme Animal Health to improve fermentation yield in commercial biomanufacturing. These projects addressed operational challenges related to yield variability in bioreactors caused by manual process control and scale-up effects. We developed soft sensors and data-driven decision support frameworks that transformed existing sensor data into actionable insights to increase bioreactor yield. In Project 1, we developed an equipment-driven soft sensor to identify and maintain a “golden profile,\" a fingerprint of an ideal fermentation process to achieve high-yield batches. In Project 2, we developed a biology-driven soft sensor to infer nutrient uptake profiles from standard process signals, helping us to determine better bioreactor operating settings to increase bioreactor yield. The implementation of both projects created substantial impact, with around 52% and 23% yield improvements in Project 1 and 2, respectively. These results highlight the transformative potential of data analytics to improve biomanufacturing yield without requiring additional investment in new equipment or technologies.",
+  "hide_dataset": false,
+  "details": [],
+  "hide_cv_details": false,
+  "order": 1,
+  "draft": false
 }
