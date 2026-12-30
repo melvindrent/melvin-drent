@@ -1,16 +1,21 @@
 {
   "title": "Optimal Data Pooling for Shared Learning in Maintenance Operations",
+  "category": "journal",
   "authors": "Collin Drent, Melvin Drent, Geert-Jan van Houtum",
   "venue": "Operations Research Letters",
   "volume": "52",
   "pages": "107056",
   "year": "2024",
-  "url": "https://www.sciencedirect.com/science/article/pii/S0167637723001967",
-  "category": "journal",
   "doi": "10.1016/j.orl.2023.11.009",
-  "order": 6,
-  "pdf_url": "https://pure.tue.nl/ws/files/315759050/1-s2.0-S0167637723001967-main.pdf",
+  "link_title": true,
+  "url": "https://www.sciencedirect.com/science/article/pii/S0167637723001967",
   "show_pdf": true,
-  "show_abstract": false,
-  "link_title": true
+  "pdf_url": "https://pure.tue.nl/ws/files/315759050/1-s2.0-S0167637723001967-main.pdf",
+  "show_abstract": true,
+  "abstract": "We study optimal data pooling for shared learning in two common maintenance operations: condition-based maintenance and spare parts management. We consider systems subject to Poisson input – the degradation or demand process – that are coupled through an unknown rate. Decision problems for these systems are high-dimensional Markov decision processes (MDPs) and are thus notoriously difficult to solve. We present a decomposition result that reduces such an MDP to two-dimensional MDPs, enabling structural analyses and computations. Leveraging this decomposition, we (i) show that pooling data can lead to significant cost reductions compared to not pooling, and (ii) prove that the optimal policy for the condition-based maintenance problem is a control limit policy, while for the spare parts management problem, it is an order-up-to level policy, both dependent on the pooled data.",
+  "hide_dataset": false,
+  "details": [],
+  "hide_cv_details": false,
+  "order": 6,
+  "draft": false
 }
