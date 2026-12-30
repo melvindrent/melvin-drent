@@ -4,11 +4,11 @@ import sharp from 'sharp';
 import opentype from 'opentype.js';
 import {readFile} from 'node:fs/promises';
 import {resolve,sep} from 'node:path';
+import {waveArtwork} from './waves.js';
 
 const width=1200, height=630;
 const font = async name => opentype.parse(await readFile('fonts/'+name+'.ttf').then(b=>b.buffer.slice(b.byteOffset,b.byteOffset+b.length)));
-const art = async name => (await readFile('public/assets/'+name+'.svg','utf8'))
-  .replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
+const innerSvg = svg => svg.replace(/^<svg[^>]*>/,'').replace(/<\/svg>\s*$/,'');
 const measure=(face,text,size,spacing)=>face.getAdvanceWidth(text,size,{letterSpacing:spacing});
 
 function line(face,text,x,y,size,limit,color,spacing=0) {
@@ -32,7 +32,7 @@ export async function makeCard(p) {
   if (!portrait.startsWith(resolve('public/assets')+sep)) throw new Error('Use a profile photo from public/assets');
   const [serif,sans,bold,md,curves,picture]=await Promise.all([
     font('source-serif-display'),font('dm-sans-regular'),font('dm-sans-semibold'),
-    art('md'),art('curves'),
+    readFile('public/assets/md.svg','utf8').then(innerSvg),waveArtwork().then(innerSvg),
     sharp(portrait).rotate().resize(492,height,{fit:'cover',position:'centre'}).toBuffer()
   ]);
   const role=roleLines(sans,p.role);

@@ -1,7 +1,21 @@
 import profile from '../content/profile.json';
 import academic from '../content/academic.json';
+import website from '../content/website.json';
 
 export {profile, academic};
+
+// Emit only numerical overrides. The CSS retains each screen size’s original defaults.
+export function fontVariables(settings = website.typography) {
+  const vars = {};
+  for (const [section, fields] of Object.entries(settings || {})) {
+    if (!/^[a-z]+$/.test(section) || !fields || typeof fields !== 'object') continue;
+    for (const [key, percent] of Object.entries(fields)) {
+      if (!/^[a-z]+$/.test(key) || !Number.isFinite(percent) || percent === 100) continue;
+      vars[`--fs-${section}-${key}`] = String(Math.max(80, Math.min(125, percent)) / 100);
+    }
+  }
+  return vars;
+}
 const prefix = import.meta.env.BASE_URL.replace(/\/+$/, '');
 export function local(path = '/') {
   if (!path) return undefined;
@@ -24,12 +38,17 @@ export function publishedDoiUrl(paper) {
   if (/^10\.(2139\/ssrn\.|48550\/arxiv\.)/i.test(id)) return;
   return 'https://doi.org/'+id.split('/').map(encodeURIComponent).join('/');
 }
+// Only the visible labels are editable. Keep category keys and existing deep links stable.
+const caption = (text, fallback) => text?.trim() || fallback;
+export const allPublicationsLabel = caption(website.all, 'All');
 export const groups = [
   ['journal','Journal articles','Journal publications','h.uu2jahupy9xe'],
   ['working','Working papers','Working papers','h.bgycdxw8t44f'],
-  ['conference','Conference','Refereed conference proceedings','h.bitaw1n5gwy6'],
+  ['conference','Conference proceedings','Refereed conference proceedings','h.bitaw1n5gwy6'],
   ['professional','Professional','Professional publications','h.fc7smo9z7qns']
-];
+].map(([key,filter,heading,fragment]) => [
+  key, caption(website[key]?.filter,filter), caption(website[key]?.heading,heading), fragment
+]);
 function records(files) {
   return Object.entries(files).map(([path,data])=>({...data,slug:path.split('/').pop().slice(0,-5)}))
     .filter(x=>!x.draft).sort((a,b)=>(Number(b.year)||0)-(Number(a.year)||0) || (a.order??0)-(b.order??0) || a.title.localeCompare(b.title));
@@ -39,5 +58,7 @@ export const projects=profile.show_projects ? records(import.meta.glob('../conte
 export const paperBySlug=slug=>papers.find(p=>p.slug===slug);
 export const sectionNames = {
   positions:'Appointments',education:'Education',editorial:'Editorial positions',service:'Academic service',
-  courses:'Teaching',students:'PhD supervision',awards:'Research and teaching awards',grants:'Grants'
+  courses:'Teaching',students:'PhD supervision',
+  awards:caption(website.honors?.awards,'Research and teaching awards'),
+  grants:caption(website.honors?.grants,'Grants')
 };

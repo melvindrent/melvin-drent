@@ -2,13 +2,13 @@
 import Page from '../../layouts/Page.astro';
 import Icon from '../../components/Icon.astro';
 import Citation from '../../components/Citation.astro';
-import {groups,papers,doi} from '../../content';
+import {groups,papers,doi,allPublicationsLabel} from '../../content';
 const included=groups.filter(([key])=>papers.some(p=>p.category===key));
 ---
 <Page title="Research" banner="Research" active="research" description="Journal articles, working papers, conference proceedings, datasets and professional publications by Melvin Drent.">
 <div class="wrap publications">
  <div class="tools" hidden><div class="options" role="group" aria-label="Publication type">
- <button type="button" data-type="all" aria-pressed="true">All</button>
+ <button type="button" data-type="all" aria-pressed="true">{allPublicationsLabel}</button>
  {included.map(([key,label])=><button type="button" data-type={key} aria-pressed="false">{label}</button>)}
  </div>
  <label class="search-box"><Icon name="search"/><input type="search" aria-label="Search by title, coauthor, journal, DOI or year" placeholder="Search publications" autocomplete="off"/></label>

@@ -1,5 +1,5 @@
 ---
-import {profile as p,local,web} from '../content';
+import {profile as p,local,web,fontVariables} from '../content';
 import Discovery from '../components/Discovery.astro';
 import Profiles from '../components/Profiles.astro';
 import Icon from '../components/Icon.astro';
@@ -8,7 +8,7 @@ const menu = [['home','/','About'],['research','/research/','Research'],['awards
 const pageTitle=title ? title+' | '+p.name : p.name+' | Operations Management at '+p.university;
 ---
 <!doctype html>
-<html lang="en">
+<html lang="en" style={fontVariables()}>
 <head>
   <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
   <title>{pageTitle}</title>

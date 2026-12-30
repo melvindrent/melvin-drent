@@ -20,6 +20,24 @@ media:
     rename: safe
 
 components:
+  font_percent:
+    type: number
+    required: true
+    default: 100
+    options:
+      min: 80
+      max: 125
+  publication_labels:
+    type: object
+    fields:
+      - name: filter
+        label: Tekst op de filterknop
+        type: string
+        required: true
+      - name: heading
+        label: Sectietitel boven de publicaties
+        type: string
+        required: true
   link:
     type: string
     pattern:
@@ -344,6 +362,251 @@ content:
         pattern:
           regex: '^[a-zA-Z0-9_-]*$'
           message: Vul alleen de verificatiecode in, zonder HTML of aanhalingstekens.
+
+  - name: website
+    label: Website-instellingen
+    type: file
+    path: content/website.json
+    format: json
+    operations:
+      delete: false
+    site:
+      path: /research/
+    fields:
+      - name: waves
+        label: Kleur van de golvende lijnen
+        type: select
+        required: true
+        default: blue
+        description: Deze kleur geldt voor de paginakoppen, de homepage en de afbeelding bij het delen van een link.
+        options:
+          values:
+            - { value: gold, label: Goud van Tilburg University }
+            - { value: blue, label: Oorspronkelijk blauw }
+      - name: typography
+        label: Lettergroottes
+        type: object
+        collapsible: true
+        required: true
+        description: Vul een getal van 80 tot 125 in zonder procentteken. Bij 100 blijft de oorspronkelijke grootte behouden. Met 95 maak je de tekst 5% kleiner. De website past de grootte automatisch aan het scherm aan.
+        fields:
+          - name: menu
+            label: Navigatie
+            type: object
+            required: true
+            collapsible:
+              collapsed: true
+            fields:
+              - name: links
+                label: Menulinks
+                component: font_percent
+              - name: contact
+                label: Contactknop
+                component: font_percent
+              - name: skip
+                label: Link naar de inhoud bij toetsenbordgebruik
+                component: font_percent
+          - name: home
+            label: Homepage
+            type: object
+            required: true
+            collapsible:
+              collapsed: true
+            fields:
+              - name: name
+                label: Naam
+                component: font_percent
+              - name: role
+                label: Functietitel
+                component: font_percent
+              - name: university
+                label: Universiteit
+                component: font_percent
+              - name: bio
+                label: Biografie
+                component: font_percent
+              - name: profiles
+                label: Profiellinks onder de bio
+                component: font_percent
+          - name: research
+            label: Research
+            type: object
+            required: true
+            collapsible:
+              collapsed: true
+            fields:
+              - name: label
+                label: Naam boven de paginatitel
+                component: font_percent
+              - name: title
+                label: Paginatitel
+                component: font_percent
+              - name: filters
+                label: Filterknoppen
+                component: font_percent
+              - name: search
+                label: Zoekveld
+                component: font_percent
+              - name: empty
+                label: Melding bij geen resultaten
+                component: font_percent
+              - name: reset
+                label: Zoekopdracht wissen
+                component: font_percent
+              - name: section
+                label: Sectietitels
+                component: font_percent
+              - name: authors
+                label: Auteurs
+                component: font_percent
+              - name: paper
+                label: Titels van publicaties
+                component: font_percent
+              - name: venue
+                label: Tijdschrift, jaargang en jaar
+                component: font_percent
+              - name: details
+                label: Extra vermeldingen en prijzen
+                component: font_percent
+              - name: buttons
+                label: Knoppen PDF, Dataset en Abstract
+                component: font_percent
+              - name: abstract
+                label: Uitgeklapt abstract
+                component: font_percent
+          - name: honors
+            label: Awards & Grants
+            type: object
+            required: true
+            collapsible:
+              collapsed: true
+            fields:
+              - name: label
+                label: Naam boven de paginatitel
+                component: font_percent
+              - name: title
+                label: Paginatitel
+                component: font_percent
+              - name: nav
+                label: Links naar de secties
+                component: font_percent
+              - name: section
+                label: Sectietitels
+                component: font_percent
+              - name: year
+                label: Jaar of periode
+                component: font_percent
+              - name: item
+                label: Naam van een prijs of subsidie
+                component: font_percent
+              - name: description
+                label: Toelichting
+                component: font_percent
+              - name: amount
+                label: Subsidiebedrag
+                component: font_percent
+          - name: footer
+            label: Footer
+            type: object
+            required: true
+            collapsible:
+              collapsed: true
+            description: Verander Hele footer om alle tekst onderaan tegelijk aan te passen. De losse waarden zijn percentages van die grootte. De totale schaal blijft tussen 80 en 125%.
+            fields:
+              - name: scale
+                label: Hele footer
+                component: font_percent
+              - name: heading
+                label: Kop Contact
+                component: font_percent
+              - name: email
+                label: E-mailadres
+                component: font_percent
+              - name: status
+                label: Bevestiging na kopiëren
+                component: font_percent
+              - name: profiles
+                label: Profiellinks in de footer
+                component: font_percent
+              - name: address
+                label: Universiteit en adres
+                component: font_percent
+              - name: copyright
+                label: Copyrightregel
+                component: font_percent
+              - name: top
+                label: Link terug naar boven
+                component: font_percent
+          - name: projects
+            label: Selected research en projectpagina’s
+            type: object
+            required: true
+            collapsible:
+              collapsed: true
+            description: Deze instellingen zijn van toepassing als je Selected research aanzet bij Profiel en bio. Bijbehorende publicaties volgen de instellingen onder Research.
+            fields:
+              - name: heading
+                label: Kop Selected research
+                component: font_percent
+              - name: link
+                label: Link naar alle publicaties
+                component: font_percent
+              - name: label
+                label: Onderzoeksgebied
+                component: font_percent
+              - name: item
+                label: Titels van de voorbeelden
+                component: font_percent
+              - name: summary
+                label: Samenvattingen op de homepage
+                component: font_percent
+              - name: title
+                label: Titel van de projectpagina
+                component: font_percent
+              - name: question
+                label: Onderzoeksvraag
+                component: font_percent
+              - name: section
+                label: Sectietitels op de projectpagina
+                component: font_percent
+              - name: body
+                label: Projectbeschrijving
+                component: font_percent
+      - name: all
+        label: Research · Knop voor alle publicaties
+        type: string
+        required: true
+        description: Gebruik Engelse teksten voor de website. De indeling van je papers, de keuzelijst in het CMS en het pdf-cv blijven gelijk.
+      - name: journal
+        label: Research · Tijdschriftartikelen
+        component: publication_labels
+        required: true
+      - name: working
+        label: Research · Working papers
+        component: publication_labels
+        required: true
+      - name: conference
+        label: Research · Conferentiebijdragen
+        component: publication_labels
+        required: true
+      - name: professional
+        label: Research · Vakpublicaties
+        component: publication_labels
+        required: true
+      - name: honors
+        label: Awards & Grants
+        type: object
+        required: true
+        description: Deze titels verschijnen ook in de navigatie boven de twee lijsten.
+        fields:
+          - name: awards
+            label: Sectietitel voor prijzen
+            type: string
+            required: true
+          - name: grants
+            label: Sectietitel voor subsidies
+            type: string
+            required: true
 
   - name: academic
     label: Academisch cv

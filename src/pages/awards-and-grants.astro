@@ -1,9 +1,9 @@
 ---
 import Page from '../layouts/Page.astro';
 import Entries from '../components/Entries.astro';
-import {academic as a} from '../content';
+import {academic as a,sectionNames} from '../content';
 ---
 <Page title="Awards & Grants" banner="Awards & Grants" active="awards" description="Research and teaching awards, fellowships and research funding received by Melvin Drent.">
- <div class="wrap honors"><nav class="subnav" aria-label="Awards and grants">{a.awards?.length>0 && <a href="#awards">Research and teaching awards</a>}{a.grants?.length>0 && <a href="#grants">Grants</a>}</nav>
+ <div class="wrap honors"><nav class="subnav" aria-label="Awards and grants">{a.awards?.length>0 && <a href="#awards">{sectionNames.awards}</a>}{a.grants?.length>0 && <a href="#grants">{sectionNames.grants}</a>}</nav>
  <Entries section="awards" fragment="h.jecnuul2jppb"/><Entries section="grants" fragment="h.oz4wpixs1n4r"/></div>
 </Page>
