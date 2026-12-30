@@ -7,9 +7,9 @@
       "skip": 100
     },
     "home": {
-      "name": 80,
-      "role": 80,
-      "university": 100,
+      "name": 90,
+      "role": 90,
+      "university": 90,
       "bio": 100,
       "profiles": 100
     },
