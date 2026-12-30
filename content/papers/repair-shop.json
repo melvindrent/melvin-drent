@@ -1,17 +1,22 @@
 {
   "title": "Dedicated Maintenance and Repair Shop Control for Spare Parts Networks",
+  "category": "journal",
   "authors": "Chaaben Kouki, Melvin Drent, Mohamed Zied Babai, Collin Drent",
   "venue": "European Journal of Operational Research",
   "volume": "331",
   "issue": "3",
   "pages": "809–822",
   "year": "2026",
-  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0377221725008641",
-  "category": "journal",
   "doi": "10.1016/j.ejor.2025.10.044",
-  "order": 4,
-  "pdf_url": "https://pure.tue.nl/ws/files/382264569/1-s2.0-S0377221725008641-main.pdf",
+  "link_title": true,
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0377221725008641",
   "show_pdf": true,
-  "show_abstract": false,
-  "link_title": true
+  "pdf_url": "https://pure.tue.nl/ws/files/382264569/1-s2.0-S0377221725008641-main.pdf",
+  "show_abstract": true,
+  "abstract": "We study a repairable inventory system for a single capital good and for multiple capital goods, where each good has one critical component, its own stock point, and a shared capacitated repair shop. The system consists of stock points that are controlled according to a base stock policy and a dedicated repair shop that has finite capacity. The component is replaced from stock either preventively if it reaches an age threshold or correctively upon failure. The time between failures has a general distribution. If a spare component is not available in stock, the capital good becomes inoperable and a downtime cost is incurred. The objective is to decide the base stock level, the age-threshold, and the repair shop’s capacity that minimize the total cost (corrective, downtime, inventory, and repair capacity cost). We show that this inventory system resembles a closed queueing network which enables us to derive an exact cost expression. For the system with multiple components, we consider different priority policies in the repair shop. Numerical results show that there is an inherent trade-off: a low (high) age-threshold reduces (increases) the probability of a corrective replacement but increases (decreases) the demand for repair capacity, and a high (low) number of repairables in the system leads to higher (lower) holding costs, but decreases (increases) the probability of downtime.",
+  "hide_dataset": false,
+  "details": [],
+  "hide_cv_details": false,
+  "order": 4,
+  "draft": false
 }
