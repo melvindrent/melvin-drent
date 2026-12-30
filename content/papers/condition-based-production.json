@@ -1,17 +1,22 @@
 {
   "title": "Condition-Based Production for Stochastically Deteriorating Systems: Optimal Policies and Learning",
+  "category": "journal",
   "authors": "Collin Drent, Melvin Drent, Joachim Arts",
   "venue": "Manufacturing & Service Operations Management",
   "volume": "26",
   "issue": "3",
   "pages": "1137–1156",
   "year": "2024",
-  "url": "https://pubsonline.informs.org/doi/abs/10.1287/msom.2022.0473",
-  "category": "journal",
   "doi": "10.1287/msom.2022.0473",
-  "order": 5,
-  "pdf_url": "https://pure.uvt.nl/ws/portalfiles/portal/109639798/drent-et-al-2024-condition-based-production-for-stochastically-deteriorating-systems-optimal-policies-and-learning.pdf",
+  "link_title": true,
+  "url": "https://pubsonline.informs.org/doi/abs/10.1287/msom.2022.0473",
   "show_pdf": true,
-  "show_abstract": false,
-  "link_title": true
+  "pdf_url": "https://pure.uvt.nl/ws/portalfiles/portal/109639798/drent-et-al-2024-condition-based-production-for-stochastically-deteriorating-systems-optimal-policies-and-learning.pdf",
+  "show_abstract": true,
+  "abstract": "Problem definition: Production systems deteriorate stochastically due to use and may eventually break down, resulting in high maintenance costs at scheduled maintenance moments. This deterioration behavior is affected by the system’s production rate. Although producing at a higher rate generates more revenue, the system may also deteriorate faster. Production should thus be controlled dynamically to tradeoff deterioration and revenue accumulation in between maintenance moments. We study systems for which the relation between production and deterioration is known and the same for each system and systems for which this relation differs from system to system and needs to be learned on-the-fly. The decision problem is to find the optimal production policy given planned maintenance moments (operational) and the optimal interval length between such maintenance moments (tactical). \n\nMethodology/results: For systems with a known production-deterioration relation, we cast the operational decision problem as a continuous time Markov decision process and prove that the optimal policy has intuitive monotonic properties. We also present sufficient conditions for the optimality of bang-bang policies, and we partially characterize the structure of the optimal interval length, thereby enabling efficient joint optimization of the operational and tactical decision problem. For systems that exhibit variability in their production-deterioration relations, we propose a Bayesian procedure to learn the unknown deterioration rate under any production policy. Numerical studies indicate that on average across a wide range of settings (i) condition-based production increases profits by 50% compared with static production, (ii) integrating condition-based production and maintenance decisions increases profits by 21% compared with the state-of-the-art sequential approach, and (iii) our Bayesian approach performs close, especially in the bang-bang regime, to an Oracle policy that knows each system’s production-deterioration relation. \n\nManagerial implications: Production should be adjusted dynamically based on real-time condition monitoring and the tactical maintenance planning should anticipate and integrate these operational decisions. Our proposed framework assists managers to do so optimally.",
+  "hide_dataset": false,
+  "details": [],
+  "hide_cv_details": false,
+  "order": 5,
+  "draft": false
 }
