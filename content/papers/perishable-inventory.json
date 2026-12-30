@@ -1,16 +1,21 @@
 {
   "title": "Perishable Inventory Management under Inventory Level- and Freshness-Dependent Demand and Backroom Effect",
+  "category": "journal",
   "authors": "Ilgin Efe Senyuva, Melvin Drent, Zumbul Atan",
   "venue": "International Journal of Production Economics",
   "volume": "293",
   "pages": "109869",
   "year": "2026",
-  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0925527325003548",
-  "category": "journal",
   "doi": "10.1016/j.ijpe.2025.109869",
-  "order": 3,
-  "pdf_url": "https://pure.tue.nl/ws/files/378719423/1-s2.0-S0925527325003548-main.pdf",
+  "link_title": true,
+  "url": "https://www.sciencedirect.com/science/article/abs/pii/S0925527325003548",
   "show_pdf": true,
-  "show_abstract": false,
-  "link_title": true
+  "pdf_url": "https://pure.tue.nl/ws/files/378719423/1-s2.0-S0925527325003548-main.pdf",
+  "show_abstract": true,
+  "abstract": "Managing perishable inventory in grocery retailing is challenging due to limited shelf life and consumer expectations for freshness. We develop an optimization model to guide a retailer’s in-store replenishment process, where inventory is initially stored in a backroom before being moved to the shelf. Consumer demand is stochastic and depends on shelf-life and inventory level, and the retailer wants to maximize long-term discounted profit by determining optimal time to move inventory from the backroom to the shelf. We show that the optimal policy follows a threshold structure dependent on shelf inventory levels and product lifetimes. To simplify decision-making, we propose heuristics. Our analysis indicates that the optimal time to move products from backrooms to shelves is highly dependent on the characteristics of the products. The main driver of this decision is the shelf inventory level for products with long shelf-lives and small batches. On the other hand, for products with short shelf-lives and large batch-sizes, the main driver is the product lifetime. While mixing batches on the shelf can reduce waste under ideal backroom storage, displaying a single batch is more profitable when backroom deterioration is significant.",
+  "hide_dataset": false,
+  "details": [],
+  "hide_cv_details": false,
+  "order": 3,
+  "draft": false
 }
