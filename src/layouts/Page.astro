@@ -26,7 +26,7 @@ const pageTitle=title ? title+' | '+p.name : p.name+' | Operations Management at
  <header id="top"><div class="wrap bar">
  <a class="brand" href={local()} aria-label={p.name+', home'}><img src={local('assets/md.svg')} width="61" height="40" alt={p.name}/></a>
  <nav id="nav" aria-label="Main">{menu.map(([key,path,label])=><a data-page={key} href={local(path)} aria-current={key===active?'page':undefined}>{label}</a>)}</nav>
- <a class="contact-button" href={'mailto:'+p.email} title={p.email}><Icon name="mail"/>Contact</a>
+ <a class="contact-button" href={'mailto:'+p.email} title={p.email}><Icon name="mail"/>Contact me</a>
  <button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle" hidden><Icon name="menu"/><Icon name="close"/></button>
  </div></header>
  <main id="main">
