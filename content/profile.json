@@ -1,0 +1,25 @@
+{
+  "name": "Melvin Drent",
+  "role": "Associate Professor of Operations Management",
+  "university": "Tilburg University",
+  "department": "Department of Information Systems and Operations Management",
+  "portrait": "/assets/melvin-drent.jpg",
+  "summary": "Welcome to my website!\n\nMy research focuses on decision-making under uncertainty in supply chains, manufacturing, and healthcare, with a particular interest in settings where better decisions benefit society. I develop stochastic optimization and data-driven methods to address these problems and study how human behavior shapes operational decisions. Much of my work is conducted in close collaboration with practitioners.\n\nI am a faculty member in the [Department of Information Systems and Operations Management](https://www.tilburguniversity.edu/about/schools/economics-and-management/organization/departments/information-systems-and-operations-management) at Tilburg University. I also coordinate the department’s [PhD program](https://www.tilburguniversity.edu/research/economics-and-management/graduate-school/phd-business/information-and-supply-chain-management) at the CentER Graduate School. I received my PhD in Operations Management from the [Luxembourg Centre for Logistics and Supply Chain Management](https://www.uni.lu/fdef-en/research-groups/luxembourg-centre-for-logistics-and-supply-chain-management/about/) in 2021.\n\nMy research has been supported by an [NWO Veni early-career grant](/awards-and-grants/#grants) and industry funding. I serve as an Associate Editor for *Naval Research Logistics* and *OR Spectrum*. In 2024, Eindhoven University of Technology named me [Best Master Teacher](/awards-and-grants/#awards).",
+  "bio": "Melvin Drent is an Associate Professor of Operations Management at Tilburg University, where he coordinates the PhD program in Information Systems and Operations Management. His research focuses on decision-making under uncertainty in supply chains, manufacturing, and healthcare. He works with practitioners to study problems ranging from spare parts planning at Netherlands Railways to the maintenance of medical equipment. He received his PhD from the University of Luxembourg in 2021.",
+  "research_topics": [
+    "Operations management",
+    "Supply chains",
+    "Manufacturing",
+    "Healthcare",
+    "Stochastic optimization",
+    "Data-driven decision making"
+  ],
+  "show_projects": false,
+  "staff": "https://www.tilburguniversity.edu/staff/m-drent",
+  "email": "M.Drent@tilburguniversity.edu",
+  "address": "Koopmans Building, room K 902\nWarandelaan 2, 5037 AB Tilburg\nThe Netherlands",
+  "website": "https://www.melvindrent.com",
+  "scholar": "https://scholar.google.com/citations?user=alWLFGIAAAAJ&hl=en",
+  "linkedin": "https://www.linkedin.com/in/melvindrent/",
+  "orcid": "https://orcid.org/0000-0002-4434-373X"
+}

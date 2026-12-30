@@ -1,0 +1,10 @@
+{
+  "field": "Supply chains",
+  "title": "Keeping trains running with fewer spare parts",
+  "question": "When should a railway operator speed up a repair instead of stocking another spare part?",
+  "body": "When a train needs a replacement part, a mechanic can take one from stock. The faulty part then goes to a central workshop. Some repairs can move to the front of the queue, but workshop capacity is limited.\n\nJoachim Arts and I studied how many spares to buy and when to give a repair priority. The two decisions are linked. If the workshop can speed up a repair when stock falls below a threshold, a depot can sometimes do without an extra spare.\n\nIn a case study at Netherlands Railways, we found that planning these decisions together could substantially reduce the investment in spare parts while meeting the same train availability targets.",
+  "order": 10,
+  "paper": "railways",
+  "image": "/assets/railways.webp",
+  "draft": false
+}

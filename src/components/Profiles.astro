@@ -1,0 +1,8 @@
+---
+import Icon from './Icon.astro';
+import {profile as p,web} from '../content';
+const entries=[['scholar','Google Scholar'],['linkedin','LinkedIn'],['orcid','ORCID']];
+---
+<div class="profiles">
+ {entries.filter(([key])=>p[key]).map(([key,title])=><a href={web(p[key])}><Icon name={key}/>{title}</a>)}
+</div>

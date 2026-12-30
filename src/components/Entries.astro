@@ -1,0 +1,10 @@
+---
+import {academic,sectionNames} from '../content';
+const {section,fragment} = Astro.props;
+const list = academic[section] || [];
+---
+{list.length>0&&<section class="paper-group" id={section}>
+ <h2 id={fragment}>{sectionNames[section]}</h2>
+ {list.map(row=><article class="entry"><div class="year">{row.year}</div><div><h3>{row.title}</h3>{row.detail&&<p>{row.detail}</p>}</div>
+ {row.amount&&<div class="amount">{row.amount}</div>}</article>)}
+</section>}

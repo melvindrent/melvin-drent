@@ -1,0 +1,44 @@
+---
+import {profile as p,local,web} from '../content';
+import Discovery from '../components/Discovery.astro';
+import Profiles from '../components/Profiles.astro';
+import Icon from '../components/Icon.astro';
+const {title,active,description=p.bio,banner,image}=Astro.props;
+const menu = [['home','/','About'],['research','/research/','Research'],['awards','/awards-and-grants/','Awards & Grants']];
+const pageTitle=title ? title+' | '+p.name : p.name+' | Operations Management at '+p.university;
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>{pageTitle}</title>
+  <meta name="description" content={description}/><meta name="author" content={p.name}/>
+  <Discovery home={active==='home'} title={pageTitle} description={description} image={image}/>
+  <meta name="theme-color" content="#ffffff"/>
+  <link rel="icon" href={local('assets/md.svg')} type="image/svg+xml"/>
+  <link rel="preload" href={local('assets/source-serif.woff2')} as="font" type="font/woff2" crossorigin/>
+  <link rel="preload" href={local('assets/dm-sans.woff2')} as="font" type="font/woff2" crossorigin/>
+  <link rel="stylesheet" href={local('style.css')}/>
+  <script is:inline src={local('site.js')} defer></script>
+</head>
+<body data-page={active}>
+ <a href="#main" class="skip">Skip to content</a>
+ <header id="top"><div class="wrap bar">
+ <a class="brand" href={local()} aria-label={p.name+', home'}><img src={local('assets/md.svg')} width="61" height="40" alt={p.name}/></a>
+ <nav id="nav" aria-label="Main">{menu.map(([key,path,label])=><a data-page={key} href={local(path)} aria-current={key===active?'page':undefined}>{label}</a>)}</nav>
+ <a class="contact-button" href={'mailto:'+p.email} title={p.email}><Icon name="mail"/>Contact</a>
+ <button aria-controls="nav" aria-expanded="false" aria-label="Menu" class="toggle" hidden><Icon name="menu"/><Icon name="close"/></button>
+ </div></header>
+ <main id="main">
+ {banner && <div class="page-heading"><div class="wrap"><a class="tag" href={local()}>{p.name}</a><h1>{banner}</h1></div></div>}
+ <slot/>
+ </main>
+ <footer id="contact"><div class="wrap">
+ <div class="reach"><div><h2>Contact</h2>
+ <div class="email"><a href={'mailto:'+p.email} id="mail">{p.email}</a><button type="button" class="copy-button" hidden aria-label="Copy email address" title="Copy email address"><Icon name="copy"/><Icon name="check"/></button>
+ <span role="status" id="copy-status"></span></div>
+ {active!=='home'&&<Profiles/>}</div>
+ <address><a href={web(p.staff)}>{p.university}</a>{p.address?.split('\n').map(line=><Fragment><br/>{line}</Fragment>)}</address></div>
+ <div class="copyright"><span>© {new Date().getUTCFullYear()} {p.name}</span><a href="#top">Back to top</a></div>
+ </div></footer>
+</body></html>

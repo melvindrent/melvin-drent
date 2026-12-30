@@ -1,0 +1,53 @@
+---
+import {local,web,publishedDoiUrl,paragraphs,profile} from '../content';
+import Icon from './Icon.astro';
+const {paper:p} = Astro.props;
+const authors=(p.authors || '').split(',').map(name=>name.trim()).filter(Boolean);
+const volume=[p.volume,p.issue ? '('+p.issue+')' : ''].join('');
+const venue=p.venue || (p.category==='working' ? 'Working paper' : '');
+const reference=[venue,volume,p.pages].filter(Boolean).join(', ');
+const forthcoming=p.status?.trim().toLowerCase()==='forthcoming';
+const citation=[reference,p.status,forthcoming ? '' : p.year].filter(Boolean).join(' · ');
+const uploaded=p.pdf?.trim();
+const pdf=p.show_pdf ? (web(p.pdf_url?.trim()) || (uploaded ? local(uploaded) : undefined)) : undefined;
+const publication=publishedDoiUrl(p);
+// Only dataset links get a button. Awards are inline links in the list below.
+const cvDataset=/\bdata\s?set(?:\s*\(zip\))?$/i.test(p.extra?.trim() || '') ? p.extra_url?.trim() : undefined;
+const dataset=p.hide_dataset ? undefined : web(p.dataset_url?.trim() || cvDataset);
+const abstract=p.show_abstract ? paragraphs(p.abstract) : [];
+const details=(p.details || []).filter(item=>item?.text?.trim())
+  .map(item=>({text:item.text.trim(),url:web(item.url?.trim())}));
+// Keep existing CV metadata editable in one place. Other CV notes stay off the site.
+if (!p.hide_cv_details) {
+  const previousTitle=p.note?.trim();
+  const award=p.extra?.trim();
+  const fromCv=[];
+  if (/^previously circulated as\b/i.test(previousTitle || '')) fromCv.push({text:previousTitle});
+  if (/\b(?:award|prize)\b/i.test(award || '') && !cvDataset) fromCv.push({text:award,url:web(p.extra_url?.trim())});
+  details.unshift(...fromCv.filter(row=>!details.some(item=>item.text===row.text || (row.url && item.url===row.url))));
+}
+---
+<div class="citation">
+ {authors.length>0&&<p class="byline">{authors.map((name,i)=><Fragment>{i>0&&' '}<span>{name===profile.name?<strong>{name}</strong>:name}{i<authors.length-1&&','}</span></Fragment>)}</p>}
+ <h3>{publication
+   ? <a class="publication-title" href={publication} target="_blank" rel="noopener noreferrer"
+        title={'Open published article · '+publication.slice('https://doi.org/'.length)}>{p.title}</a>
+   : p.title}</h3>
+ {citation&&<p class="venue"><cite>{citation}</cite></p>}
+ {details.length>0&&<ul class="paper-details">
+  {details.map(item=><li><p>{item.url
+    ? <a href={item.url} target="_blank" rel="noopener noreferrer">{item.text}</a>
+    : item.text}</p></li>)}
+ </ul>}
+ {(pdf||dataset||abstract.length>0)&&<div class="paper-actions">
+  {pdf&&<a class="paper-link paper-pdf" href={pdf} aria-label={'PDF — '+p.title}
+     target="_blank" rel="noopener noreferrer"><Icon name="file"/>PDF</a>}
+  {dataset&&<a class="paper-link paper-dataset" href={dataset} aria-label={'Dataset — '+p.title}
+     title={/\.zip(?:[?#]|$)/i.test(dataset)?'Dataset (ZIP)':'Dataset'}
+     target="_blank" rel="noopener noreferrer"><Icon name="database"/>Dataset</a>}
+  {abstract.length>0&&<details class="paper-abstract">
+    <summary class="paper-link abstract-button" aria-label={'Abstract — '+p.title}>Abstract<Icon name="chevron"/></summary>
+    <div class="abstract-body">{abstract.map(paragraph=><p>{paragraph}</p>)}</div>
+  </details>}
+ </div>}
+</div>

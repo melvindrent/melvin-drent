@@ -1,0 +1,10 @@
+{
+  "field": "Healthcare",
+  "title": "Timing maintenance for X-ray systems",
+  "question": "What can sensor measurements tell us about when to replace an X-ray tube?",
+  "body": "A hospital wants to avoid an unexpected failure during an examination. Replacing a component too early, however, means giving up some of its useful life. Even components of the same age can wear out at very different rates.\n\nWe studied data from Philips interventional X-ray systems. Each new sensor reading tells us something about how quickly the filament in a particular X-ray tube is wearing out. We use that information to update the replacement decision as the equipment ages.\n\nIn our numerical study, this approach reduced expected maintenance costs by more than 10% on average compared with estimating the wear process first and then fixing a replacement policy.",
+  "order": 30,
+  "paper": "xray",
+  "image": "/assets/xray.webp",
+  "draft": false
+}

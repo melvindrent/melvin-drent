@@ -1,0 +1,27 @@
+---
+import Page from '../layouts/Page.astro';
+import Profiles from '../components/Profiles.astro';
+import Icon from '../components/Icon.astro';
+import {profile as p,projects,local,web} from '../content';
+import {biography} from '../biography.js';
+const summary = biography(p.summary, import.meta.env.BASE_URL);
+---
+<Page active="home" description={p.bio}>
+<section class="hero biography" id="about"><div class="wrap introduction">
+ <div class="intro">
+ <h1>{p.name}</h1>
+ <p class="role">{p.role}</p>
+ <a href={web(p.staff)} class="university">{p.university}</a>
+ <div class="summary" set:html={summary}></div>
+ <Profiles/>
+ </div>
+ <div class="portrait"><img src={local(p.portrait)} alt={p.name} width="1280" height="1396" fetchpriority="high"/></div>
+ </div></section>
+{projects.length>0&&<section class="wrap selected" aria-labelledby="selected-heading">
+ <div class="section-top"><h2 id="selected-heading">Selected research</h2>
+ <a class="action" href={local('research/')}><Icon name="book"/>View all publications</a></div>
+ <div class="features">{projects.map(item=><article class="feature"><a href={local('research/'+item.slug+'/')}>
+  <div class="art"><img src={local(item.image)} width="1024" height="512" alt=""/></div>
+  <div class="tag">{item.field}</div><h3>{item.title}</h3></a><p>{item.question}</p></article>)}</div>
+</section>}
+</Page>

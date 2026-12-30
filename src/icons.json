@@ -1,0 +1,15 @@
+{
+  "mail": "<rect x=\"2\" y=\"4.5\" width=\"20\" height=\"15\" rx=\"2.2\"/><path d=\"m3 6 9 7 9-7\"/>",
+  "scholar": "<path d=\"M1 8.5 12 3l11 5.5L12 14Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M5 11.9v5c3.3 3.2 10.7 3.2 14 0v-5l-7 3.6Z\" fill=\"currentColor\" stroke=\"none\"/><path d=\"M2.4 9.5V16m0 0-.7 2.5h1.4Z\"/>",
+  "linkedin": "<path fill=\"currentColor\" stroke=\"none\" fill-rule=\"evenodd\" d=\"M3.3 1.5h17.4c1 0 1.8.8 1.8 1.8v17.4c0 1-.8 1.8-1.8 1.8H3.3c-1 0-1.8-.8-1.8-1.8V3.3c0-1 .8-1.8 1.8-1.8Zm1.3 8h3.1v10H4.6Zm-.24-3.18a1.8 1.8 0 1 0 3.6 0 1.8 1.8 0 0 0-3.6 0Zm5.52 3.18v10H13v-4.95c0-1.49.26-2.85 2-2.85 1.75 0 1.75 1.6 1.75 2.95v4.85h3.12V14c0-2.95-.64-4.76-3.7-4.76a3.35 3.35 0 0 0-3.25 1.83h-.06V9.5Z\"/>",
+  "orcid": "<circle cx=\"12\" cy=\"12\" r=\"11.4\" fill=\"currentColor\" stroke=\"none\"/><g stroke=\"var(--icon-bg,#fff)\" stroke-width=\"1.55\"><path d=\"M7.2 10.1v7.3M10.8 7.7h2.5c6.5 0 6.5 9.7 0 9.7h-2.5z\"/><circle cx=\"7.2\" cy=\"7.35\" r=\".32\"/></g>",
+  "search": "<circle cx=\"10.5\" cy=\"10.5\" r=\"7.25\"/><path d=\"m16 16 5 5\"/>",
+  "book": "<path d=\"M12 6C8.6 4 5 4 2 4.5v15c3-.6 6.6-.6 10 1.2 3.4-1.8 7-1.8 10-1.2v-15c-3-.5-6.6-.5-10 1.5v14.7\"/>",
+  "menu": "<path d=\"M2 5h20M2 12h20M2 19h20\"/>",
+  "close": "<path d=\"m5 5 14 14m0-14L5 19\"/>",
+  "copy": "<rect x=\"9\" y=\"9\" width=\"12\" height=\"12\" rx=\"2\"/><path d=\"M14.5 5.5v-1a2 2 0 0 0-2-2h-8a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h1\"/>",
+  "check": "<path d=\"M3 12.5 9 18 21 5\"/>",
+  "file": "<path d=\"M5 2h9l5 5v15H5zM14 2v6h5M8.5 12h7M8.5 16h7\"/>",
+  "database": "<ellipse cx=\"12\" cy=\"5\" rx=\"8\" ry=\"3\"/><path d=\"M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0\"/>",
+  "chevron": "<path d=\"m6 9 6 6 6-6\"/>"
+}

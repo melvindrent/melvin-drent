@@ -1,0 +1,9 @@
+---
+import Icon from './Icon.astro';
+import {profile as p,local} from '../content';
+---
+<div class="bio-actions">
+  <a class="action" href={local('cv.pdf')} download="Melvin-Drent-CV.pdf"><Icon name="file"/>Download CV (PDF)</a>
+  {p.bio&&<button type="button" class="action copy-bio" hidden><Icon name="copy"/>Copy short bio</button>}
+  <span aria-live="polite" class="feedback"></span>
+</div>

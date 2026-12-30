@@ -1,0 +1,9 @@
+.astro/
+node_modules/
+dist/
+.env*
+.DS_Store
+.vscode/
+__pycache__/
+public/cv.pdf
+*.log

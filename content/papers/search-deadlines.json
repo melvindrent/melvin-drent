@@ -1,0 +1,21 @@
+{
+  "title": "Uncertain Search under Deadlines with Endogenous Speed-Quality Trade-Offs",
+  "category": "journal",
+  "authors": "Collin Drent, Melvin Drent",
+  "venue": "Operations Research Letters",
+  "volume": "71",
+  "pages": "107571",
+  "year": "2027",
+  "doi": "10.1016/j.orl.2026.107571",
+  "link_title": true,
+  "url": "https://www.sciencedirect.com/science/article/pii/S0167637726001689",
+  "show_pdf": true,
+  "pdf_url": "https://www.sciencedirect.com/science/article/pii/S0167637726001689/pdf",
+  "show_abstract": true,
+  "abstract": "We analyze a search problem with a deadline and perfect recall in which the decision maker controls the search intensity. The intensity jointly determines the arrival process of candidates and the distribution of their quality, generating an endogenous speed-quality trade-off. We formulate this problem as a finite-horizon continuous-time Markov decision process. We introduce a new stochastic order and show that it determines the monotone structure of optimal search intensities with respect to the current best candidate and remaining search time.",
+  "hide_dataset": false,
+  "details": [],
+  "hide_cv_details": false,
+  "order": 2,
+  "draft": false
+}

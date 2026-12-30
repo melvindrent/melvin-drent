@@ -1,0 +1,10 @@
+{
+  "field": "Manufacturing",
+  "title": "Improving yield in biomanufacturing",
+  "question": "How can a production team use data from previous batches to improve yield at MSD?",
+  "body": "Two batches made on the same production line can yield different amounts of usable product. That variation makes it difficult to know how much production time to reserve for an order.\n\nWith Coen Dirckx, Richard Smits, and Tugce Martagan, I studied how teams at MSD can use production data to improve yield. A central question was whether what the team learned on one production line could help on another.\n\nOur paper describes how we worked with the production team to put the analysis into practice and what we learned from that experience.",
+  "order": 20,
+  "paper": "msd",
+  "image": "/assets/msd.webp",
+  "draft": false
+}

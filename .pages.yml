@@ -1,0 +1,367 @@
+# Pages CMS gebruikt deze formulieren voor de Engelstalige website en het cv.
+settings:
+  content:
+    merge: true
+  site:
+    url: https://www.melvindrent.com
+
+media:
+  - name: images
+    label: Afbeeldingen
+    input: public/assets
+    output: /assets
+    extensions: [jpg, jpeg, webp, png, avif]
+    rename: safe
+  - name: pdfs
+    label: Pdf-bestanden
+    input: public/files
+    output: /files
+    extensions: [pdf]
+    rename: safe
+
+components:
+  link:
+    type: string
+    pattern:
+      regex: '^(?:https://[^\s]+)?$'
+      message: Vul de volledige link in, inclusief https://.
+  draft:
+    type: boolean
+    label: Concept
+    default: false
+    description: Zet aan om deze bijdrage van de website en uit het cv te houden. De bronbestanden en uploads kunnen wel openbaar zijn.
+  record:
+    type: object
+    list:
+      collapsible:
+        collapsed: true
+        summary: '{title} · {year}'
+    fields:
+      - name: title
+        label: Titel of naam
+        type: string
+        required: true
+      - name: year
+        label: Jaar of periode
+        type: string
+        description: Bijvoorbeeld 2026, 2021–2025 of Current.
+      - name: detail
+        label: Toelichting
+        type: text
+        description: Vermeld bijvoorbeeld de instelling, het tijdschrift of het onderwerp.
+      - name: amount
+        label: Bedrag bij een subsidie of prijs
+        type: string
+        description: Laat leeg als er geen bedrag bij hoort.
+
+content:
+  - name: papers
+    label: Publicaties
+    type: collection
+    path: content/papers
+    format: json
+    filename: '{primary}.json'
+    subfolders: false
+    operations:
+      rename: false
+    create:
+      label: Publicatie toevoegen
+    site:
+      path: /research/
+    view:
+      primary: title
+      fields: [title, category, year, draft]
+      sort: [year, title, category, order]
+      search: [title, authors, venue, year, doi, category, status]
+      default:
+        sort: year
+        order: desc
+    fields:
+      - name: title
+        label: Titel
+        type: string
+        required: true
+      - name: category
+        label: Soort publicatie
+        type: select
+        required: true
+        default: working
+        description: Wijzig bij acceptatie het bestaande working paper in een tijdschriftartikel en vul de publicatiegegevens aan.
+        options:
+          values:
+            - { value: working, label: Working paper }
+            - { value: journal, label: Tijdschriftartikel }
+            - { value: conference, label: Conferentiebijdrage }
+            - { value: professional, label: Vakpublicatie }
+      - name: authors
+        label: Auteurs in publicatievolgorde
+        type: string
+        required: true
+        description: Vul de volledige namen in, ook je eigen naam. Scheid de namen met een komma. Melvin Drent wordt automatisch vet weergegeven.
+      - name: venue
+        label: Tijdschrift of congres
+        type: string
+      - name: volume
+        label: Jaargang
+        type: string
+      - name: issue
+        label: Nummer
+        type: string
+        description: Vul alleen het nummer in, zonder haakjes.
+      - name: pages
+        label: Pagina’s of artikelnummer
+        type: string
+        description: Vul bijvoorbeeld 1431–1448 of 107571 in. Laat dit veld leeg als deze gegevens nog ontbreken.
+      - name: year
+        label: Publicatiejaar
+        type: string
+        pattern:
+          regex: '^(?:[0-9]{4})?$'
+          message: Vul een jaartal in zoals 2026, of laat dit veld leeg.
+      - name: status
+        label: Publicatiestatus
+        type: string
+        description: Vul bij een geaccepteerd artikel bijvoorbeeld “Forthcoming” in. Laat dit veld leeg zodra het artikel is verschenen.
+      - name: doi
+        label: DOI van het artikel of de preprint
+        type: string
+        description: Neem alleen de DOI over, bijvoorbeeld 10.1287/msom.2020.0888.
+        pattern:
+          regex: '^(?:10\.[0-9]{4,9}/\S+)?$'
+          message: De DOI begint met 10. en bevat geen spaties of webadres.
+      - name: link_title
+        label: Titel koppelen aan de DOI
+        type: boolean
+        default: true
+        description: De titel opent de publicatie in een nieuw tabblad. Bij working papers en ontbrekende publicatie-DOI’s blijft de titel gewone tekst.
+      - name: url
+        label: Artikel- of preprintlink voor het pdf-cv
+        component: link
+        description: Optioneel. De website gebruikt voor de titel alleen de DOI van de publicatie.
+      - name: show_pdf
+        label: PDF-knop tonen
+        type: boolean
+        default: false
+        description: De knop verschijnt alleen als je hem aanzet en een link of bestand toevoegt. Bij uitzetten blijft de bestemming bewaard.
+      - name: pdf_url
+        label: Link achter de PDF-knop
+        component: link
+        description: Plak hier de volledige https-link. Dit kan ook een downloadpagina zijn. Een ingevulde link heeft voorrang op een upload.
+      - name: pdf
+        label: Of upload een pdf
+        type: file
+        options:
+          media: pdfs
+        description: Laat het veld voor de link leeg om deze upload te gebruiken. Upload alleen een versie die je openbaar mag delen.
+      - name: show_abstract
+        label: Abstract tonen
+        type: boolean
+        default: false
+        description: Toon de knop Abstract onder deze publicatie. Als je de knop uitzet, blijft de tekst bewaard.
+      - name: abstract
+        label: Abstract
+        type: text
+        description: Plak hier het abstract. Laat een lege regel tussen alinea’s. Zonder tekst verschijnt de knop niet.
+      - name: dataset_url
+        label: Link achter de knop Dataset
+        component: link
+        description: Vul een https-link in om de knop te tonen. Laat dit veld leeg om een bestaande datasetlink uit het pdf-cv te gebruiken. Zonder link blijft de knop weg.
+      - name: hide_dataset
+        label: Dataset verbergen op de website
+        type: boolean
+        default: false
+        description: Verberg de knop zonder de link te verwijderen of het pdf-cv te wijzigen.
+      - name: details
+        label: Extra regels onder de publicatie
+        type: object
+        description: Voeg per vermelding één regel toe. Je kunt de volgorde aanpassen. Deze regels verschijnen alleen op de website. Eerdere titels en prijzen uit de cv-velden hieronder hoef je hier niet te herhalen.
+        list:
+          collapsible:
+            collapsed: false
+            summary: '{text}'
+        fields:
+          - name: text
+            label: Tekst
+            type: string
+            required: true
+            description: Bijvoorbeeld “Previously circulated as …” of de naam van een prijs.
+          - name: url
+            label: Link (optioneel)
+            component: link
+            description: Met een https-link wordt de hele regel klikbaar. Laat dit veld leeg voor gewone tekst.
+      - name: note
+        label: Opmerking in het pdf-cv
+        type: text
+        description: Bij working papers staat dit in het cv. Begint de tekst met “Previously circulated as”, dan staat deze ook op de website.
+      - name: extra
+        label: Extra link in het pdf-cv
+        type: string
+        description: Een naam met “Award” of “Prize” verschijnt ook als vermelding op de website. Eindigt de naam op “dataset” of “dataset (ZIP)”, dan gebruikt de website dit adres voor de knop Dataset.
+      - name: extra_url
+        label: Linkadres voor het pdf-cv
+        component: link
+      - name: hide_cv_details
+        label: Eerdere titel en prijs uit het cv verbergen op de website
+        type: boolean
+        default: false
+        description: De extra regels die je zelf toevoegt en de knop Dataset blijven zichtbaar.
+      - name: order
+        label: Volgorde bij hetzelfde jaar
+        type: number
+        default: 0
+        description: Een lager nummer komt eerder binnen dezelfde categorie en hetzelfde jaar.
+      - name: draft
+        component: draft
+
+  - name: projects
+    label: Praktijkvoorbeelden
+    type: collection
+    path: content/projects
+    format: json
+    filename: '{primary}.json'
+    subfolders: false
+    operations:
+      rename: false
+    create:
+      label: Praktijkvoorbeeld toevoegen
+    site:
+      path: '/research/{basename}/'
+    view:
+      primary: title
+      fields: [title, field, order, draft]
+      sort: [order, title, field]
+      search: [title, field, question]
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Titel op de homepage
+        type: string
+        required: true
+      - name: field
+        label: Onderzoeksgebied
+        type: string
+        required: true
+        description: Bijvoorbeeld “Supply chains”, “Manufacturing” of “Healthcare”.
+      - name: question
+        label: Onderzoeksvraag
+        type: text
+        required: true
+        description: Houd de vraag kort, want die staat ook op de homepage.
+      - name: image
+        label: Illustratie
+        type: image
+        required: true
+        options:
+          media: images
+        description: Kies bij voorkeur een liggende afbeelding die twee keer zo breed als hoog is.
+      - name: body
+        label: Toelichting op de projectpagina
+        type: text
+        required: true
+        description: Laat een lege regel tussen de alinea’s.
+      - name: paper
+        label: Bijbehorende publicatie
+        type: reference
+        required: true
+        description: Zoek op titel of coauteur. Voeg een nieuwe publicatie eerst onder Publicaties toe.
+        options:
+          collection: papers
+          value: '{basename}'
+          label: '{fields.title}'
+          search: 'fields.title,authors,venue,doi'
+      - name: order
+        label: Volgorde op de homepage
+        type: number
+        default: 40
+        description: Een lager nummer komt eerder.
+      - name: draft
+        component: draft
+
+  - name: profile
+    label: Profiel en bio
+    type: file
+    path: content/profile.json
+    operations:
+      delete: false
+    site:
+      path: /
+    fields:
+      - { name: name, label: Naam, type: string, required: true }
+      - { name: role, label: Functie, type: string, required: true }
+      - { name: university, label: Universiteit, type: string, required: true }
+      - { name: department, label: Departement, type: string, required: true }
+      - name: portrait
+        label: Profielfoto
+        type: image
+        required: true
+        options:
+          media: images
+      - name: summary
+        label: Biografie op de homepage
+        type: rich-text
+        required: true
+        description: Schrijf in de ik-vorm. Selecteer tekst om een link toe te voegen of om tekst vet of cursief te maken. Gebruik voor interne links bijvoorbeeld /research/ of /awards-and-grants/#grants.
+        options:
+          format: markdown
+          media: false
+      - name: bio
+        label: Korte biografie voor zoekmachines en het pdf-cv
+        type: text
+        required: true
+        description: Schrijf in de derde persoon. Deze tekst wordt ook gebruikt bij het delen van een link.
+      - name: research_topics
+        label: Onderzoeksthema’s voor zoekmachines
+        type: string
+        list: true
+        description: Vul per regel één onderwerp in het Engels in. Kies onderwerpen die je ook op de website bespreekt.
+      - name: show_projects
+        label: Selected research tonen
+        type: boolean
+        default: false
+        description: Toon de praktijkvoorbeelden op de homepage en de bijbehorende pagina’s bij Research. Je kunt dit later weer aanzetten.
+      - { name: staff, label: Profielpagina op de universiteitswebsite, component: link }
+      - name: email
+        label: E-mailadres
+        type: string
+        required: true
+        pattern:
+          regex: '^[^@\s]+@[^@\s]+\.[^@\s]+$'
+          message: Vul een geldig e-mailadres in.
+      - name: address
+        label: Bezoekadres
+        type: text
+        description: Gebruik een nieuwe regel voor het kamernummer, het adres en het land.
+      - { name: website, label: Eigen website, component: link, required: true }
+      - { name: scholar, label: Google Scholar, component: link }
+      - { name: linkedin, label: LinkedIn, component: link }
+      - { name: orcid, label: ORCID-profiel, component: link }
+      - name: google_site_verification
+        label: Google Search Console (optioneel)
+        type: string
+        description: Alleen voor verificatie via een HTML-tag. Vul enkel de openbare code tussen de aanhalingstekens van content in. Laat dit veld leeg bij DNS-verificatie.
+        pattern:
+          regex: '^[a-zA-Z0-9_-]*$'
+          message: Vul alleen de verificatiecode in, zonder HTML of aanhalingstekens.
+
+  - name: academic
+    label: Academisch cv
+    type: file
+    path: content/academic.json
+    operations:
+      delete: false
+    site:
+      path: /cv.pdf
+    fields:
+      - { name: positions, label: Aanstellingen, component: record }
+      - { name: education, label: Opleidingen, component: record }
+      - { name: editorial, label: Redactiefuncties, component: record }
+      - { name: service, label: Academische en bestuurlijke taken, component: record }
+      - name: students
+        label: Promovendi
+        component: record
+        description: Gebruik de naam als titel. Vermeld het onderzoek en de begeleiding in de toelichting.
+      - { name: courses, label: Vakken in het pdf-cv, component: record }
+      - { name: awards, label: Prijzen en onderscheidingen, component: record }
+      - { name: grants, label: Subsidies en beurzen, component: record }

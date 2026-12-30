@@ -1,0 +1,20 @@
+---
+import Page from '../../layouts/Page.astro';
+import Icon from '../../components/Icon.astro';
+import Citation from '../../components/Citation.astro';
+import {projects,local,paperBySlug,paragraphs} from '../../content';
+export function getStaticPaths(){
+ return projects.map(item=>({params:{slug:item.slug},props:{item}}));
+}
+const {item}=Astro.props;
+const paper=paperBySlug(item.paper);
+---
+<Page title={item.title} description={item.question} active="research" image={item.image}>
+ <article class="wrap story">
+ <div class="story-top"><div><a class="tag" href={local('research/')}>Research</a><span class="tag"> &nbsp; / &nbsp; {item.field}</span>
+ <h1>{item.title}</h1><p class="question">{item.question}</p></div><img src={local(item.image)} width="1024" height="512" alt=""/></div>
+ <div class="editorial"><h2>In practice</h2><div>{paragraphs(item.body).map(s=><p>{s}</p>)}</div></div>
+ {paper&&<section class="editorial"><h2>Publication</h2><Citation paper={paper}/></section>}
+ <a class="action" href={local('research/')}><Icon name="book"/>View all publications</a>
+ </article>
+</Page>

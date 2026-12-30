@@ -1,0 +1,126 @@
+{
+  "positions": [
+    {
+      "year": "Current",
+      "title": "Associate Professor of Operations Management",
+      "detail": "Tilburg University"
+    },
+    {
+      "year": "Previous",
+      "title": "Assistant Professor",
+      "detail": "Eindhoven University of Technology"
+    }
+  ],
+  "education": [
+    {
+      "year": "2021",
+      "title": "PhD in Operations Management",
+      "detail": "University of Luxembourg · Stochastic Models of Critical Operations"
+    }
+  ],
+  "editorial": [
+    {
+      "year": "Current",
+      "title": "Associate Editor",
+      "detail": "Naval Research Logistics"
+    },
+    {
+      "year": "Current",
+      "title": "Associate Editor",
+      "detail": "OR Spectrum"
+    }
+  ],
+  "service": [
+    {
+      "year": "Current",
+      "title": "PhD Program Coordinator",
+      "detail": "Information Systems and Operations Management, CentER Graduate School, Tilburg University"
+    }
+  ],
+  "students": [],
+  "courses": [
+    {
+      "year": "Current",
+      "title": "Introduction to Supply Chain Management",
+      "detail": "Tilburg University"
+    },
+    {
+      "year": "Current",
+      "title": "Model-based Research in Management",
+      "detail": "Tilburg University"
+    }
+  ],
+  "awards": [
+    {
+      "year": "2024",
+      "title": "Best Master Teacher",
+      "detail": "Eindhoven University of Technology"
+    },
+    {
+      "year": "2024",
+      "title": "Best Teacher, Operations Management and Logistics Master’s Program",
+      "detail": "Department of Industrial Engineering and Innovation Sciences, Eindhoven University of Technology"
+    },
+    {
+      "year": "2023",
+      "title": "IE&IS Valorization Prize",
+      "detail": "Eindhoven University of Technology, for excellence in the practice of operations research"
+    },
+    {
+      "year": "2021",
+      "title": "Best PhD Thesis, finalist",
+      "detail": "Faculty of Law, Economics, and Management, University of Luxembourg"
+    },
+    {
+      "year": "2020",
+      "title": "ISIR Best Student Paper Award",
+      "detail": "International Society for Inventory Research"
+    },
+    {
+      "year": "2019",
+      "title": "Best PhD Student",
+      "detail": "Centre for Research in Economics and Management, University of Luxembourg"
+    },
+    {
+      "year": "2018",
+      "title": "Best Master’s Thesis Award, finalist",
+      "detail": "Eindhoven University of Technology"
+    },
+    {
+      "year": "2017",
+      "title": "Dow Chemical Master’s Thesis Award",
+      "detail": "Best master’s thesis in Operations Management, Eindhoven University of Technology"
+    },
+    {
+      "year": "2017",
+      "title": "Service Logistics Forum Thesis Award, runner-up",
+      "detail": "Best master’s thesis in Service Logistics"
+    }
+  ],
+  "grants": [
+    {
+      "year": "2024",
+      "title": "NWO Veni Grant",
+      "detail": "High-dimensional inventory systems · 2025–2029",
+      "amount": "€380,000"
+    },
+    {
+      "year": "2023",
+      "title": "TKI Dinalog Grant",
+      "detail": "Optimizing service logistics for the Royal Netherlands Air Force · 2024–2026",
+      "amount": "€414,000"
+    },
+    {
+      "year": "2019",
+      "title": "Prince Bernhard Fellowship",
+      "detail": "Research visit to the Massachusetts Institute of Technology · 2019",
+      "amount": "€12,000"
+    },
+    {
+      "year": "2018",
+      "title": "AFR PhD Grant",
+      "detail": "Sustainable inventory control · 2018–2021",
+      "amount": "€154,000"
+    }
+  ]
+}
