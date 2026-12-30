@@ -1,15 +1,20 @@
 {
   "title": "Backpass in Biomanufacturing: Effective Strategies for Sharing Bioreactors",
+  "category": "conference",
   "authors": "Coen Dirckx, Rick Kapteijns, Melvin Drent, Tugce Martagan",
   "venue": "Proceedings of the Winter Simulation Conference",
   "pages": "905–916",
   "year": "2025",
-  "url": "https://ieeexplore.ieee.org/abstract/document/11339026",
-  "category": "conference",
   "doi": "10.1109/wsc68292.2025.11339026",
-  "order": 10,
-  "pdf_url": "https://www.informs-sim.org/wsc25papers/inv114.pdf",
+  "link_title": true,
+  "url": "https://ieeexplore.ieee.org/abstract/document/11339026",
   "show_pdf": true,
-  "show_abstract": false,
-  "link_title": true
+  "pdf_url": "https://www.informs-sim.org/wsc25papers/inv114.pdf",
+  "show_abstract": true,
+  "abstract": "Biopharmaceutical drugs have transformed modern medicine, yet their manufacturing processes remain challenged by yield variability and rising production costs. This paper explores a promising application in a new domain to improve biomanufacturing efficiency through the backpass production method. Our production setting consists of two bioreactors: a dedicated bioreactor for production of a high-value product A, and a shared bioreactor for product A and a lower-value product B. The backpass method allows biomass to be transferred from the dedicated to the shared bioreactor, enabling additional production of product A while bypassing extensive upstream processing steps. We examine the performance of three backpass strategies, defined based on feedback from our industry partner, and use discrete event simulation to answer industry-specific questions related to the system's performance regarding throughput and profitability. This analysis provides practitioners with a decision-support framework for capital investments and operational planning.",
+  "hide_dataset": false,
+  "details": [],
+  "hide_cv_details": false,
+  "order": 10,
+  "draft": false
 }
