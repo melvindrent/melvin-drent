@@ -10,7 +10,11 @@ const forthcoming=p.status?.trim().toLowerCase()==='forthcoming';
 const citation=[reference,p.status,forthcoming ? '' : p.year].filter(Boolean).join(' · ');
 const uploaded=p.pdf?.trim();
 const pdf=p.show_pdf ? (web(p.pdf_url?.trim()) || (uploaded ? local(uploaded) : undefined)) : undefined;
-const publication=publishedDoiUrl(p);
+const doiLink=publishedDoiUrl(p);
+// Professional publications such as STAtOR can have an article URL but no DOI.
+const articleLink=p.category==='professional' && p.link_title!==false && !p.doi?.trim()
+  ? web(p.url?.trim()) : undefined;
+const publication=doiLink || articleLink;
 // Only dataset links get a button. Awards are inline links in the list below.
 const cvDataset=/\bdata\s?set(?:\s*\(zip\))?$/i.test(p.extra?.trim() || '') ? p.extra_url?.trim() : undefined;
 const dataset=p.hide_dataset ? undefined : web(p.dataset_url?.trim() || cvDataset);
@@ -31,7 +35,7 @@ if (!p.hide_cv_details) {
  {authors.length>0&&<p class="byline">{authors.map((name,i)=><Fragment>{i>0&&' '}<span>{name===profile.name?<strong>{name}</strong>:name}{i<authors.length-1&&','}</span></Fragment>)}</p>}
  <h3>{publication
    ? <a class="publication-title" href={publication} target="_blank" rel="noopener noreferrer"
-        title={'Open published article · '+publication.slice('https://doi.org/'.length)}>{p.title}</a>
+        title={doiLink ? 'Open published article · '+doiLink.slice('https://doi.org/'.length) : 'Open published article'}>{p.title}</a>
    : p.title}</h3>
  {citation&&<p class="venue"><cite>{citation}</cite></p>}
  {details.length>0&&<ul class="paper-details">

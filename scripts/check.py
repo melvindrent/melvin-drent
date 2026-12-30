@@ -84,8 +84,12 @@ for slug,p in papers.items():
     show_pdf=bool(p.get('show_pdf') and ((p.get('pdf_url') or '').strip() or (p.get('pdf') or '').strip()))
     doi=re.sub(r'^(?:https?://(?:dx\.)?doi\.org/|doi:\s*)','',(p.get('doi') or '').strip().lower())
     is_preprint=doi.startswith(('10.2139/ssrn.', '10.48550/arxiv.'))
-    link_title=bool(p.get('link_title',True) and p.get('category')!='working' and not is_preprint
-                    and re.fullmatch(r'10\.\d{4,9}/\S+',doi))
+    expected_title_url=None
+    if p.get('link_title',True) and p.get('category')!='working' and not is_preprint:
+        if re.fullmatch(r'10\.\d{4,9}/\S+',doi):
+            expected_title_url='https://doi.org/'+doi
+        elif p.get('category')=='professional' and not (p.get('doi') or '').strip():
+            expected_title_url=(p.get('url') or '').strip()
     show_abstract=bool(p.get('show_abstract') and (p.get('abstract') or '').strip())
     dataset=(p.get('dataset_url') or '').strip()
     if not dataset and re.search(r'\bdata\s?set(?:\s*\(zip\))?$',(p.get('extra') or '').strip(),re.I):
@@ -96,9 +100,17 @@ for slug,p in papers.items():
         assert target.scheme in ('https','http') and target.hostname==urlsplit(dataset).hostname,slug
     assert ('abstract' in actions)==show_abstract,slug
     assert ('pdf' in actions)==show_pdf,slug
-    assert ('title' in actions)==link_title,slug
+    assert ('title' in actions)==bool(expected_title_url),slug
     if show_pdf:assert actions['pdf'].startswith(('https://',base+'/')),slug
-    if link_title:assert unquote(actions['title'])=='https://doi.org/'+doi,slug
+    if expected_title_url:
+        if doi:
+            assert unquote(actions['title'])==expected_title_url,slug
+        else:
+            actual=urlsplit(actions['title'])
+            expected=urlsplit(expected_title_url)
+            assert actual.scheme==expected.scheme and actual.hostname==expected.hostname,slug
+            assert actual.port==expected.port and unquote(actual.path)==unquote(expected.path or '/'),slug
+            assert (actual.query,actual.fragment)==(expected.query,expected.fragment),slug
 assert (dist/'cv.pdf').read_bytes().startswith(b'%PDF')
 honors=json.loads(Path('content/academic.json').read_text(encoding='utf-8'))
 assert files[dist/'awards-and-grants/index.html'].cnt['article']==sum(len(honors.get(key) or []) for key in ['awards','grants'])

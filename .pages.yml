@@ -148,14 +148,14 @@ content:
           regex: '^(?:10\.[0-9]{4,9}/\S+)?$'
           message: De DOI begint met 10. en bevat geen spaties of webadres.
       - name: link_title
-        label: Titel koppelen aan de DOI
+        label: Titel klikbaar maken
         type: boolean
         default: true
-        description: De titel opent de publicatie in een nieuw tabblad. Bij working papers en ontbrekende publicatie-DOI’s blijft de titel gewone tekst.
+        description: De titel opent de publicatie via de DOI. Bij een vakpublicatie zonder DOI gebruikt de website de artikellink hieronder. Titels van working papers blijven gewone tekst.
       - name: url
-        label: Artikel- of preprintlink voor het pdf-cv
+        label: Artikel- of preprintlink
         component: link
-        description: Optioneel. De website gebruikt voor de titel alleen de DOI van de publicatie.
+        description: Deze link wordt gebruikt in het pdf-cv. Bij vakpublicaties zonder DOI kun je er ook de titel op de website mee laten openen. Vul de volledige https-link in.
       - name: show_pdf
         label: PDF-knop tonen
         type: boolean
