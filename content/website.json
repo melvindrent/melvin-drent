@@ -1,26 +1,5 @@
 {
   "waves": "blue",
-  "all": "All",
-  "journal": {
-    "filter": "Journal articles",
-    "heading": "Journal publications"
-  },
-  "working": {
-    "filter": "Working papers",
-    "heading": "Working papers"
-  },
-  "conference": {
-    "filter": "Conference proceedings",
-    "heading": "Refereed conference proceedings"
-  },
-  "professional": {
-    "filter": "Professional",
-    "heading": "Professional publications"
-  },
-  "honors": {
-    "awards": "Research and teaching awards",
-    "grants": "Grants"
-  },
   "typography": {
     "menu": {
       "links": 100,
@@ -28,8 +7,8 @@
       "skip": 100
     },
     "home": {
-      "name": 100,
-      "role": 100,
+      "name": 80,
+      "role": 80,
       "university": 100,
       "bio": 100,
       "profiles": 100
@@ -80,5 +59,26 @@
       "section": 100,
       "body": 100
     }
+  },
+  "all": "All",
+  "journal": {
+    "filter": "Journal articles",
+    "heading": "Journal publications"
+  },
+  "working": {
+    "filter": "Working papers",
+    "heading": "Working papers"
+  },
+  "conference": {
+    "filter": "Conference proceedings",
+    "heading": "Refereed conference proceedings"
+  },
+  "professional": {
+    "filter": "Professional",
+    "heading": "Professional publications"
+  },
+  "honors": {
+    "awards": "Research and teaching awards",
+    "grants": "Grants"
   }
 }
